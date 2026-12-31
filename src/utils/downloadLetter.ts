@@ -187,7 +187,7 @@ export async function downloadLetterAsImage(letter: LetterData): Promise<void> {
   y += 56;
   ctx.fillStyle = '#544F63';
   ctx.font = '600 40px "Caveat", cursive';
-  ctx.fillText('With love,', startX, y);
+  ctx.fillText(letter.signOff?.trim() || 'With love,', startX, y);
 
   y += 56;
   ctx.fillStyle = '#24222D';

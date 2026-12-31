@@ -10,6 +10,7 @@ export interface LetterData {
   recipient: string;
   title: string;
   message: string;
+  signOff?: string;
   envelope: EnvelopeTheme;
   paper: PaperStyle;
   seal: WaxSealStyle;
@@ -181,6 +182,7 @@ export const LETTER_LIMITS = {
   recipient: 50,
   title: 90,
   message: 1000,
+  signOff: 40,
   previewMessage: 80,
   maxEncodedLength: 4000,
 } as const;
@@ -190,6 +192,7 @@ export const DEFAULT_LETTER_FORM: LetterData = {
   recipient: '',
   title: '',
   message: '',
+  signOff: '',
   envelope: 'cream',
   paper: 'classic',
   seal: 'heart',

@@ -162,6 +162,32 @@ export const WishForm: React.FC<WishFormProps> = ({
         )}
       </div>
 
+      {/* Optional Custom Sign-off */}
+      <div>
+        <label htmlFor="letter-signoff" className="block font-display font-bold text-sm text-ink mb-1.5">
+          Sign-off{' '}
+          <span className="text-ink-soft font-body font-normal">
+            (optional — defaults to &ldquo;With love,&rdquo;)
+          </span>
+        </label>
+        <input
+          id="letter-signoff"
+          type="text"
+          value={data.signOff ?? ''}
+          maxLength={LETTER_LIMITS.signOff}
+          placeholder="With love,"
+          onChange={(e) => onChange('signOff', e.target.value)}
+          onBlur={() => onBlur('signOff')}
+          className={fieldClasses(Boolean(touched.signOff && errors.signOff))}
+        />
+        {touched.signOff && errors.signOff && (
+          <p className="mt-1.5 text-xs font-semibold text-coral-deep flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            {errors.signOff}
+          </p>
+        )}
+      </div>
+
       {/* Optional Envelope Preview Message */}
       <div>
         <label htmlFor="preview-message" className="block font-display font-bold text-sm text-ink mb-1.5">

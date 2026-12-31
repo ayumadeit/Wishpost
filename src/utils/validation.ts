@@ -27,6 +27,7 @@ export function validateLetterData(data: Partial<LetterData>): ValidationResult 
   const recipient = (data.recipient ?? '').trim();
   const message = (data.message ?? '').trim();
   const title = (data.title ?? '').trim();
+  const signOff = (data.signOff ?? '').trim();
   const previewMessage = (data.previewMessage ?? '').trim();
 
   if (!sender) {
@@ -49,6 +50,10 @@ export function validateLetterData(data: Partial<LetterData>): ValidationResult 
 
   if (title.length > LETTER_LIMITS.title) {
     errors.title = `Keep the title under ${LETTER_LIMITS.title} characters.`;
+  }
+
+  if (signOff.length > LETTER_LIMITS.signOff) {
+    errors.signOff = `Keep your sign-off under ${LETTER_LIMITS.signOff} characters.`;
   }
 
   if (previewMessage.length > LETTER_LIMITS.previewMessage) {

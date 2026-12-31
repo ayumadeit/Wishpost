@@ -97,6 +97,9 @@ export function decodeLetter(encoded: string | null | undefined): DecodeLetterRe
     if (obj.title !== undefined && typeof obj.title !== 'string') {
       return { ok: false, reason: 'invalid' };
     }
+    if (obj.signOff !== undefined && typeof obj.signOff !== 'string') {
+      return { ok: false, reason: 'invalid' };
+    }
     if (obj.previewMessage !== undefined && typeof obj.previewMessage !== 'string') {
       return { ok: false, reason: 'invalid' };
     }
@@ -120,6 +123,7 @@ export function decodeLetter(encoded: string | null | undefined): DecodeLetterRe
         recipient,
         title: cleanText(obj.title ?? '', LETTER_LIMITS.title).trim(),
         message,
+        signOff: cleanText(obj.signOff ?? '', LETTER_LIMITS.signOff).trim(),
         envelope: obj.envelope as EnvelopeTheme,
         paper: obj.paper as PaperStyle,
         seal: obj.seal as WaxSealStyle,

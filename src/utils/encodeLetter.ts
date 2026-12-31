@@ -35,12 +35,15 @@ export function encodeLetter(data: LetterData): string {
     throw new Error('Invalid wax seal selected.');
   }
 
+  const signOff = cleanText(data.signOff ?? '', LETTER_LIMITS.signOff).trim();
+
   const payload: LetterData = {
     version: LETTER_SCHEMA_VERSION,
     sender: cleanText(data.sender, LETTER_LIMITS.sender).trim(),
     recipient: cleanText(data.recipient, LETTER_LIMITS.recipient).trim(),
     title: cleanText(data.title, LETTER_LIMITS.title).trim(),
     message: cleanText(data.message, LETTER_LIMITS.message).trim(),
+    ...(signOff ? { signOff } : {}),
     envelope: data.envelope,
     paper: data.paper,
     seal: data.seal,

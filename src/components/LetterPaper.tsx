@@ -104,7 +104,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
         <footer className="mt-10 sm:mt-12 pt-4 flex items-end justify-between gap-4">
           <div>
             <p className="font-hand text-2xl sm:text-3xl font-semibold text-ink-soft leading-none">
-              With love,
+              {letter.signOff?.trim() || 'With love,'}
             </p>
             <p className="font-display text-2xl sm:text-3xl font-bold text-ink mt-1.5 break-words">
               {letter.sender}
