@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #24222D;
+    background-color: #FFF7E9;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #87394A;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dot/grain texture backgrounds */
+.bg-dots-soft {
+  background-image: radial-gradient(rgba(36, 34, 45, 0.08) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(rgba(255, 254, 250, 0.35) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.bg-grid-stationery {
+  background-image:
+    linear-gradient(to right, rgba(36, 34, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 34, 45, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Paper textures for letters & textarea */
+.paper-classic {
+  background-color: #FFFEFA;
+  background-image:
+    radial-gradient(rgba(135, 57, 74, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 247, 233, 0.45) 0%, rgba(255, 254, 250, 1) 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+.paper-vintage {
+  background-color: #FBF0D9;
+  background-image:
+    radial-gradient(rgba(135, 92, 46, 0.09) 1px, transparent 0),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(135, 92, 46, 0.1) 32px
+    );
+  background-size: 22px 22px, 100% 100%;
+}
+
+.paper-minimal {
+  background-color: #FFFFFF;
+  background-image: linear-gradient(180deg, rgba(201, 197, 242, 0.08) 0%, rgba(255, 255, 255, 1) 24%);
+}
+
+.stationery-textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(135, 57, 74, 0.11) 32px
+  );
+  background-attachment: local;
+  line-height: 32px;
+}
+
+/* Scalloped borders */
+.scallop-top-cream {
+  position: relative;
+}
+.scallop-top-cream::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background-image: radial-gradient(circle at 24px 24px, #FFF7E9 24px, transparent 24.5px);
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.scallop-bottom-cream {
+  position: relative;
+}
+.scallop-bottom-cream::after {
+  content: '';
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background-image: radial-gradient(circle at 24px 0px, #FFF7E9 24px, transparent 24.5px);
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scallop-top-pink {
+  position: relative;
+}
+.scallop-top-pink::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background-image: radial-gradient(circle at 24px 24px, #F6C8D0 24px, transparent 24.5px);
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.scallop-top-burgundy {
+  position: relative;
+}
+.scallop-top-burgundy::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background-image: radial-gradient(circle at 24px 24px, #87394A 24px, transparent 24.5px);
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* Tactile pill button helper */
+.btn-tactile {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* 3D Envelope Perspective */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Gentle floating keyframes */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tw-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tw-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(8px) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+@keyframes wobble-soft {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Signature KOA-inspired scalloped card frame */
+.scalloped-frame {
+  background-color: #FFF7E9;
+  border-radius: 36px;
+  border: 2px solid #24222D;
+  box-shadow: 0 10px 0 rgba(36, 34, 45, 0.08), 0 24px 50px rgba(36, 34, 45, 0.08);
+  position: relative;
+}
+
+/* Subtle glossy rounded badge */
+.soft-pill-sticker {
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px rgba(36, 34, 45, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.animate-float-slow {
+  animation: float-slow 5.2s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6.4s ease-in-out infinite;
+}
+
+.animate-wobble-soft {
+  animation: wobble-soft 4s ease-in-out infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
