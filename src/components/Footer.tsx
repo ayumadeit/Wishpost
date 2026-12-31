@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { WishpostMascot } from './WishpostMascot';
 
 export const Footer: React.FC = () => {
@@ -34,7 +34,29 @@ export const Footer: React.FC = () => {
           <ArrowUpRight className="w-5 h-5 stroke-[2.8]" />
         </Link>
 
-        <div className="mt-14 pt-6 border-t border-cream/20 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/80 font-medium">
+        {/* Creator & Repo links */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/ayush-linked"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper/95 hover:bg-paper text-ink font-display font-bold text-sm border-2 border-ink shadow-[0_4px_0_#24222D] hover:shadow-[0_5px_0_#24222D] active:translate-y-[2px] active:shadow-none transition-all"
+          >
+            <Linkedin className="w-4 h-4 text-[#0A66C2]" />
+            Creator&apos;s LinkedIn
+          </a>
+          <a
+            href="https://github.com/ayumadeit/Wishpost"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream/15 hover:bg-cream/25 text-paper font-display font-bold text-sm border-2 border-cream/50 hover:border-cream transition-all"
+          >
+            <Github className="w-4 h-4" />
+            GitHub Repo
+          </a>
+        </div>
+
+        <div className="mt-12 pt-6 border-t border-cream/20 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/80 font-medium">
           <span className="font-display font-bold text-lg text-paper">
             wishpost<span className="text-butter">.</span>
           </span>
