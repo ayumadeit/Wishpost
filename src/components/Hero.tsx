@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
         >
           <span className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-paper border-2 border-ink text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-ink shadow-[0_4px_0_rgba(36,34,45,0.14)]">
             <Sparkles className="w-3.5 h-3.5 text-coral shrink-0" />
-            The internet&apos;s little love letter machine
+            Letters, delivered differently
           </span>
         </motion.div>
 
