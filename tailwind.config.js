@@ -1,0 +1,50 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        lavender: '#C9C5F2',
+        'lavender-deep': '#B3ACEB',
+        'lavender-soft': '#E2DFF9',
+        sky: '#A9D5E8',
+        'sky-deep': '#8CC4DD',
+        'sky-soft': '#D8EEF7',
+        cream: '#FFF7E9',
+        'cream-deep': '#F5E7CE',
+        pink: '#F6C8D0',
+        'pink-deep': '#EDABB7',
+        'pink-soft': '#FCE6EA',
+        butter: '#FFE17B',
+        'butter-deep': '#F7D04D',
+        coral: '#FF826C',
+        'coral-deep': '#F2644B',
+        mint: '#B8E5D3',
+        'mint-deep': '#8DD3B8',
+        burgundy: '#87394A',
+        'burgundy-deep': '#6C2A39',
+        ink: '#24222D',
+        'ink-soft': '#544F63',
+        paper: '#FFFEFA',
+      },
+      fontFamily: {
+        display: ['"Fredoka"', '"Baloo 2"', 'system-ui', 'sans-serif'],
+        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        hand: ['"Caveat"', 'cursive'],
+      },
+      boxShadow: {
+        sticker: '0 8px 0 rgba(36, 34, 45, 0.12), 0 14px 28px rgba(36, 34, 45, 0.10)',
+        card: '0 10px 30px rgba(36, 34, 45, 0.08)',
+        'card-lg': '0 20px 50px rgba(36, 34, 45, 0.12)',
+        pill: '0 6px 0 rgba(36, 34, 45, 0.18), 0 10px 20px rgba(36, 34, 45, 0.12)',
+        'pill-hover': '0 8px 0 rgba(36, 34, 45, 0.18), 0 14px 26px rgba(36, 34, 45, 0.16)',
+        'pill-active': '0 2px 0 rgba(36, 34, 45, 0.22)',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+        '5xl': '2.75rem',
+      },
+    },
+  },
+  plugins: [],
+};
