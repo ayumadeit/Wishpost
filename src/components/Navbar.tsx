@@ -101,6 +101,14 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'floating' }) => {
           >
             The idea
           </button>
+          <a
+            href="https://www.linkedin.com/in/ayush-linked"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-1.5 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-cream transition-colors"
+          >
+            Creator
+          </a>
         </div>
 
         {/* Right: CTA + Mobile menu toggle */}
@@ -149,6 +157,15 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'floating' }) => {
             >
               The idea
             </button>
+            <a
+              href="https://www.linkedin.com/in/ayush-linked"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="w-full text-left px-4 py-3 rounded-2xl font-semibold text-ink hover:bg-cream transition-colors"
+            >
+              Creator
+            </a>
             <Link
               to="/create"
               onClick={() => setMobileOpen(false)}
